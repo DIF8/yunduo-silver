@@ -1,0 +1,13 @@
+{
+  "id": "io.github.dif8.yunduo-silver",
+  "name": "云朵初醒 · 银线",
+  "version": "1.0.0",
+  "githubRepo": "DIF8/yunduo-silver",
+  "description": "启动时播放静音片头，银环扫过后保留眨眼和发梢微动的聊天背景。",
+  "author": "DIF8",
+  "homepage": "https://github.com/DIF8/yunduo-silver",
+  "iconUrl": "./eye.png",
+  "scope": "renderer",
+  "main": "index.js",
+  "permissions": ["settings"]
+}

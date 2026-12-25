@@ -1,0 +1,8 @@
+当前用户尚未安装第三方加载器 ChatGPT Layer。
+
+按 Y 同意通过 npm 安装 ChatGPT Layer 1.1.4，需 Node.js 20 或更高版本。
+加载器会为商店版应用创建本地副本并修改该副本，添加 ChatGPT Layer 快捷方式。
+这个副本可执行第三方插件，请只安装信任的代码。安装时不启用自动修复监视器。
+项目主页 https://github.com/LightHaru/chatgpt-layer
+
+请先保存工作并完全退出桌面客户端。按 N 可取消，也可单独使用浏览器版。

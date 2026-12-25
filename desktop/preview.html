@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>云朵初醒 · 银线 | 本地预览</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; font:15px/1.7 "Segoe UI","Microsoft YaHei",sans-serif; color:#f6f5fc;
+    background:radial-gradient(ellipse at 76% 45%,#211f2d 0%,#141318 55%,#101014); height:100dvh; display:flex }
+  aside { width:224px; display:flex; flex-direction:column; background:#100f14ac; padding:28px 18px;
+    border-right:1px solid #ffffff0e; gap:6px }
+  aside div, aside strong { padding:8px 14px; font-size:14px }
+  aside strong { display:flex; align-items:center; gap:10px; letter-spacing:2px; margin-bottom:24px }
+  img { width:32px; height:32px; border-radius:10px }
+  .selected { background:#b7aaff12; color:#ddd5ff; border-radius:10px }
+  aside small { margin:32px 14px 8px; color:#928b9f }
+  aside footer { margin:auto 14px 0; color:#827d8f; font-size:12px }
+  main { flex:1; min-width:0; display:flex; flex-direction:column; padding:30px clamp(26px,6vw,120px) 36px }
+  header { display:flex; justify-content:space-between; align-items:center; color:#aaa4b9; font-size:13px }
+  button { border:1px solid #ffffff21; color:#dfd8ee; background:#ffffff06; font:inherit;
+    padding:6px 16px; border-radius:20px; cursor:pointer }
+  button:hover { background:#ffffff19 }
+  section { margin:auto 0; max-width:580px }
+  section small { color:#c5b6fa; letter-spacing:4px; font:600 11px/2 "Segoe UI",sans-serif; letter-spacing:3px }
+  h1 { font-size:clamp(24px,3.3vw,50px); font-weight:500; margin:10px 0; letter-spacing:2px }
+  section p { margin:0; color:#b7b1c4; font-size:15px }
+  .actions { display:flex; gap:8px; margin-top:28px; flex-wrap:wrap; font-size:13px }
+  button[aria-pressed="true"] { color:#e4dcff; background:#b6a7ff21; border-color:#b6a7ff66 }
+  .box { background:#222128de; padding:16px 19px; border:1px solid #ffffff1d; border-radius:22px;
+    min-height:94px; box-shadow:0 12px 40px #0002; display:flex; flex-direction:column; gap:8px }
+  input { background:none; border:0; outline:0; width:100%; font:inherit; color:#f7f5ff }
+  .box:focus-within { border-color:#ab9bea }
+  .box small { color:#928b9f; font-size:12px }
+  @media(max-width:820px){aside{display:none}}
+</style>
+<aside><strong><img src="plugin/eye.png" alt="">云朵初醒</strong>
+<div>＋　新对话</div><small>最近</small><div class="selected">银线 · 动画预览</div>
+<footer>Yunduo Silver　/　1.0</footer></aside>
+<main>
+<header><span>本地预览　/　模拟聊天窗口</span><button id="replay">↻　重播片头</button></header>
+<section>
+  <small>YUNDUO　/　SILVER</small>
+  <h1>今天想聊点什么？</h1>
+  <p>银环散去，云朵留在聊天背景里。</p>
+  <div class="actions">
+    <button data-level="14">轻淡 14%</button>
+    <button data-level="25" aria-pressed="true">柔和 25%</button>
+    <button data-level="36">清晰 36%</button>
+    <button id="motion">暂停动作</button>
+  </div>
+</section>
+<div class="box"><input placeholder="在这里试试输入…" aria-label="输入测试"><small>仅供预览，输入内容不会发送或保存。</small></div>
+</main>
+<script>const module = { exports:{} };</script>
+<script src="plugin/index.js"></script>
+<script>
+  const options = { level:25, intro:true, motion:true };
+  function play() {
+    module.exports.stop();
+    module.exports.start({ process:'renderer', storage:{ get:() => options } });
+  }
+  document.querySelector('#replay').onclick = play;
+  for (const button of document.querySelectorAll('[data-level]')) button.onclick = () => {
+    for (const b of document.querySelectorAll('[data-level]')) b.setAttribute('aria-pressed', b === button);
+    options.level = Number(button.dataset.level);
+    stage?.update(options);
+  };
+  document.querySelector('#motion').onclick = e => {
+    options.motion = !options.motion;
+    e.target.textContent = options.motion ? '暂停动作' : '继续动作';
+    stage?.update(options);
+  };
+  play();
+</script>
+</html>

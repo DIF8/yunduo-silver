@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>云朵初醒</title>
+<style>
+  * { box-sizing:border-box }
+  body { width:302px; margin:0; padding:20px; background:#181721; color:#f7f5ff;
+    font:14px/1.6 system-ui, "Microsoft YaHei", sans-serif; color-scheme:dark }
+  header,label { display:flex; gap:12px; align-items:center; justify-content:space-between }
+  header { justify-content:start; margin-bottom:18px }
+  img { width:46px; height:46px; object-fit:contain; border-radius:13px }
+  h1 { margin:0; font-size:19px; letter-spacing:2px }
+  small { letter-spacing:3px; color:#c2b2fb; font-size:10px }
+  label { padding:12px 0; border-top:1px solid #383546 }
+  input { accent-color:#bdabff; width:17px; height:17px }
+  select { padding:4px 10px; border-radius:8px; background:#2c293e; border:1px solid #484359 }
+  p { color:#b9b4cb; margin:8px 0 0; font-size:12px }
+</style>
+<header><img src="../assets/eye.png" alt=""><div><h1>云朵初醒</h1><small>YUNDUO · SILVER</small></div></header>
+<label>打开页面时播放片头<input type="checkbox" id="intro"></label>
+<label>眨眼与发梢微动<input type="checkbox" id="motion"></label>
+<label>背景浓度<select id="level">
+  <option value="0">关闭</option><option value="14">轻淡 14%</option>
+  <option value="25">柔和 25%</option><option value="36">清晰 36%</option>
+</select></label>
+<p>单击片头或按 Esc 跳过。开启系统「减少动态效果」时只显示静态背景。</p>
+<script src="popup.js"></script>
+</html>

@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "云朵初醒 · 银线 | Yunduo Silver",
+  "version": "1.0.0",
+  "description": "为 ChatGPT 网页添加静音启动动画、银环转场和动态聊天背景。所有素材随扩展提供。",
+  "icons": { "128": "assets/eye.png" },
+  "permissions": ["storage"],
+  "action": { "default_popup": "src/popup.html", "default_title": "云朵初醒" },
+  "content_scripts": [{
+    "matches": ["https://chatgpt.com/*"],
+    "run_at": "document_start",
+    "js": ["src/motion.js","src/portrait.js","src/stage.js","src/browser.js"]
+  }],
+  "web_accessible_resources": [{
+    "resources": ["assets/SilverLayer.mp4","assets/Yunduo.dat"],
+    "matches": ["https://chatgpt.com/*"],
+    "use_dynamic_url": true
+  }]
+}
